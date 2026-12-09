@@ -11,22 +11,23 @@ slides:
     label: Content pool · all slides
     headline: 'Playwright '
     headline_highlight: Beyond the Happy Path
-    subtext: Every slide for the talk. A talk deck takes the slides that it needs. Sven Hennessen · vensas GmbH
+    subtext: Every slide for the talk. A talk deck takes the slides that it needs.<span style="display:block;margin-top:40px;font-size:24px;font-weight:700;color:var(--text-primary);">Sven Hennessen</span><span
+      style="display:block;margin-top:4px;font-size:19px;color:var(--text-accent);">vensas GmbH</span>
 - blocks:
   - columns:
     - - alt: Sven Hennessen
         src: avatar.jpg
         type: image
-      - text: <strong style="color:var(--text-primary);font-size:19px;">Sven Hennessen</strong><br><span style="color:var(--text-accent);">vensas GmbH</span>
+      - text: <strong style="color:var(--text-primary);font-size:19px;">Sven Hennessen</strong>
         type: text
     - - text: <div style="flex:1;height:100%;box-sizing:border-box;margin:0;padding:20px 24px;background:rgba(106,190,167,0.10);border:1px solid rgba(106,190,167,0.35);border-radius:10px;display:flex;flex-direction:column;justify-content:center;gap:16px;">
           <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;"><strong
           style="color:var(--text-accent);">Almost 20 years</strong> of software development and architecture</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span
           style="font-size:17px;line-height:1.6;"><strong style="color:var(--text-accent);">Co-founder and co-managing director</strong> of vensas GmbH, founded in 2023</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span
-          style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;">Consulting and development of <strong
-          style="color:var(--text-accent);">business software</strong> for medium-sized companies</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span
-          style="font-size:17px;line-height:1.6;">Away from the computer — <strong style="color:var(--text-accent);">hiking</strong>, <strong style="color:var(--text-accent);">cycling</strong> and <strong
-          style="color:var(--text-accent);">snowboarding</strong></span></div> </div>
+          style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;">Consulting and software development
+          in <strong style="color:var(--text-accent);">production critical environments</strong> (e.g. ERP procurement &amp; industrial MES)</span></div> <div style="display:flex;gap:12px;align-items:flex-start;"><span
+          style="width:8px;height:8px;border-radius:50%;background:var(--color-trust);flex-shrink:0;margin-top:9px;"></span><span style="font-size:17px;line-height:1.6;">Away from the computer — <strong
+          style="color:var(--text-accent);">hiking</strong>, <strong style="color:var(--text-accent);">cycling</strong> and <strong style="color:var(--text-accent);">snowboarding</strong></span></div> </div>
         type: text
     type: columns
     widths:
@@ -35,6 +36,25 @@ slides:
   id: about-me
   layout: content
   title: About me
+- blocks:
+  - type: text
+    text: Each type of test covers a different part of the application. An E2E test covers all of it.
+  - type: text
+    text: <div style="display:grid;grid-template-columns:1fr 56px 1fr 56px 1fr;row-gap:12px;margin-top:12px;"><div style="grid-row:1;grid-column:1;padding:16px 18px;border-radius:10px;border:1px solid var(--slide-border);background:rgba(255,255,255,0.04);"><div
+      style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-accent);">Frontend</div><div style="font-size:18px;margin-top:4px;">UI in the browser</div></div><div
+      style="grid-row:1;grid-column:2;align-self:center;text-align:center;color:var(--text-secondary);line-height:1.1;"><div style="font-size:14px;">HTTP</div><div style="font-size:22px;">⟷</div></div><div
+      style="grid-row:1;grid-column:3;padding:16px 18px;border-radius:10px;border:1px solid var(--slide-border);background:rgba(255,255,255,0.04);"><div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-accent);">Backend</div><div
+      style="font-size:18px;margin-top:4px;">API and business logic</div></div><div style="grid-row:1;grid-column:4;align-self:center;text-align:center;color:var(--text-secondary);line-height:1.1;"><div
+      style="font-size:14px;">SQL</div><div style="font-size:22px;">⟷</div></div><div style="grid-row:1;grid-column:5;padding:16px 18px;border-radius:10px;border:1px solid var(--slide-border);background:rgba(255,255,255,0.04);"><div
+      style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-accent);">Database</div><div style="font-size:18px;margin-top:4px;">Persistent data</div></div><div
+      style="grid-row:2;grid-column:1;padding:12px 16px;border-radius:8px;background:rgba(106,190,167,0.25);color:var(--text-primary);display:flex;gap:10px;align-items:baseline;white-space:nowrap;"><strong
+      style="font-size:18px;">Unit</strong><span style="font-size:16px;opacity:0.85;">one component</span></div><div style="grid-row:2;grid-column:3;padding:12px 16px;border-radius:8px;background:rgba(106,190,167,0.25);color:var(--text-primary);display:flex;gap:10px;align-items:baseline;white-space:nowrap;"><strong
+      style="font-size:18px;">Unit</strong><span style="font-size:16px;opacity:0.85;">one function</span></div><div style="grid-row:3;grid-column:3 / 6;padding:12px 16px;border-radius:8px;background:rgba(106,190,167,0.55);color:var(--text-primary);display:flex;gap:10px;align-items:baseline;white-space:nowrap;"><strong
+      style="font-size:18px;">Integration</strong><span style="font-size:16px;opacity:0.85;">the backend with a real database</span></div><div style="grid-row:4;grid-column:1 / 6;padding:12px 16px;border-radius:8px;background:var(--color-accent);color:#1a1d24;display:flex;gap:10px;align-items:baseline;white-space:nowrap;"><strong
+      style="font-size:18px;">E2E · Playwright</strong><span style="font-size:16px;opacity:0.85;">the full stack, through a real browser, as a user</span></div></div>
+  id: test-scope
+  layout: content
+  title: 'End-2-End Tests with Playwright: What do they cover?'
 - blocks:
   - type: columns
     widths:
@@ -46,8 +66,8 @@ slides:
       - type: text
         text: <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;"><div style="padding:10px 16px;border-radius:10px;border:1px solid var(--slide-border);background:rgba(255,255,255,0.04);display:flex;gap:14px;align-items:baseline;border-color:rgba(106,190,167,0.6);background:rgba(106,190,167,0.10);"><span
           style="width:86px;flex-shrink:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-accent);">Tests</span><span style="font-size:16px;">Playwright 1.63
-          in TypeScript, 1.62 in C#</span></div><div style="text-align:center;color:var(--text-secondary);font-size:15px;line-height:1;">↓ <span style="font-size:12px;">drives the browser</span></div><div
-          style="padding:10px 16px;border-radius:10px;border:1px solid var(--slide-border);background:rgba(255,255,255,0.04);display:flex;gap:14px;align-items:baseline;"><span style="width:86px;flex-shrink:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-accent);">Frontend</span><span
+          in TypeScript</span></div><div style="text-align:center;color:var(--text-secondary);font-size:15px;line-height:1;">↓ <span style="font-size:12px;">drives the browser</span></div><div style="padding:10px
+          16px;border-radius:10px;border:1px solid var(--slide-border);background:rgba(255,255,255,0.04);display:flex;gap:14px;align-items:baseline;"><span style="width:86px;flex-shrink:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-accent);">Frontend</span><span
           style="font-size:16px;">React 19, PrimeReact, Rspack</span></div><div style="text-align:center;color:var(--text-secondary);font-size:15px;line-height:1;">↓ <span style="font-size:12px;">POST /api/deploy</span></div><div
           style="padding:10px 16px;border-radius:10px;border:1px solid var(--slide-border);background:rgba(255,255,255,0.04);display:flex;gap:14px;align-items:baseline;"><span style="width:86px;flex-shrink:0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-accent);">Backend</span><span
           style="font-size:16px;">ASP.NET Core minimal API, .NET 10</span></div><div style="text-align:center;color:var(--text-secondary);font-size:15px;line-height:1;">↓ <span style="font-size:12px;">SQL</span></div><div
@@ -234,10 +254,11 @@ slides:
         type: callout
         variant: warning
     - - type: text
-        text: <div style="display:flex;flex-direction:column;gap:6px;padding:8px 0;"><div style="margin:0 auto;padding:16px 0;text-align:center;font-weight:700;font-size:16px;width:38%;background:var(--color-accent);color:#1a1d24;clip-path:polygon(50%
-          0,100% 100%,0 100%);padding-top:34px;">E2E</div><div style="margin:0 auto;padding:16px 0;text-align:center;font-weight:700;font-size:16px;width:69%;background:rgba(106,190,167,0.55);color:var(--text-primary);clip-path:polygon(22.5%
-          0,77.5% 0,100% 100%,0 100%);">Component</div><div style="margin:0 auto;padding:16px 0;text-align:center;font-weight:700;font-size:16px;width:100%;background:rgba(106,190,167,0.25);color:var(--text-primary);clip-path:polygon(15.5%
-          0,84.5% 0,100% 100%,0 100%);">Unit</div><div style="text-align:center;font-size:14px;color:var(--text-secondary);margin-top:8px;">An unreliable E2E test is worse than no E2E test.</div></div>
+        text: <div style="padding:8px 0;"><div style="height:246px;display:flex;flex-direction:column;gap:6px;clip-path:polygon(50% 0,100% 100%,0 100%);"><div style="height:98px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;box-sizing:border-box;font-weight:700;font-size:16px;background:var(--color-accent);color:#1a1d24;">E2E</div><div
+          style="height:68px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;box-sizing:border-box;font-weight:700;font-size:16px;background:rgba(106,190,167,0.55);color:var(--text-primary);">Component</div><div
+          style="height:68px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px;box-sizing:border-box;font-weight:700;font-size:16px;background:rgba(106,190,167,0.25);color:var(--text-primary);">Unit</div></div><div
+          style="text-align:center;font-size:19px;font-weight:700;line-height:1.35;color:var(--text-primary);margin-top:16px;">An <span style="color:var(--color-accent);">unreliable</span> E2E test is<br>worse
+          than no E2E test.</div></div>
   - text: Find the E2E tests that a unit or a component test can replace.
     title: Recommendation
     type: callout
@@ -284,8 +305,8 @@ slides:
     style: connector
     title: Mock or real
     type: box
-  - text: <span style="font-family:ui-monospace,'SF Mono',Consolas,'Courier New',monospace;font-size:15px;white-space:pre;display:block;color:var(--text-primary);">pnpm run test:integration</span><span
-      style="display:block;margin-top:6px;">The containers start, then 4 tests run against the real API.</span>
+  - text: <span style="font-family:ui-monospace,'SF Mono',Consolas,'Courier New',monospace;font-size:15px;white-space:pre;display:block;color:var(--text-primary);">pnpm run test:full</span><span style="display:block;margin-top:6px;">The
+      containers start, then 4 tests run against the real API.</span>
     title: Demo
     type: callout
     variant: info
@@ -322,7 +343,7 @@ slides:
     - - type: image
         src: img/mock-or-real.jpg
         alt: 'Meme: a corgi sits between two corgi plush toys. Text: Are you mocking me?'
-  - text: The demo app has one service and a small contract. Thus it has 19 mocked tests and 4 integration tests.
+  - text: The demo app has one service and a small contract. Thus it has 19 mocked tests and 4 full-stack tests.
     title: Recommendation
     type: callout
     variant: info
@@ -360,24 +381,24 @@ slides:
   title: Test locks — new in 1.63
   blocks:
   - type: text
-    text: All integration tests write to the same database. Before 1.63 you made the whole file serial, or you accepted the flakiness.
+    text: All full-stack tests write to the same database. Before 1.63 you made the whole file serial, or you accepted the flakiness.
   - type: code
     language: typescript
-    filename: tests/deploy-integration.spec.ts
+    filename: tests/deploy-full-stack.spec.ts
     caption: Two tests with the same lock name never run at the same time — across files and across workers. Playwright Test only — the .NET bindings have no lock, because xUnit is the runner there.
-    code: "test.describe('Integration Tests', { lock: 'deploy-db' }, () => {\n  test('should deploy against the real backend', async ({ page }) => {\n    // ...\n  });\n\n  test('the API rejects a request\
-      \ without a name', async ({ request }) => {\n    // ...\n  });\n});\n\n// The other tests keep their parallel speed.\n"
+    code: "test.describe('Full stack', { lock: 'deploy-db' }, () => {\n  test('should deploy against the real backend', async ({ page }) => {\n    // ...\n  });\n\n  test('the API rejects a request without\
+      \ a name', async ({ request }) => {\n    // ...\n  });\n});\n\n// The other tests keep their parallel speed.\n"
   - type: callout
     variant: info
     title: Demo
-    text: Run the integration project with <code style="font-family:ui-monospace,'SF Mono',Consolas,'Courier New',monospace;font-size:0.95em;color:var(--text-primary);">--workers=4</code>.<span style="display:block;margin-top:6px;">The
+    text: Run the full project with <code style="font-family:ui-monospace,'SF Mono',Consolas,'Courier New',monospace;font-size:0.95em;color:var(--text-primary);">--workers=4</code>.<span style="display:block;margin-top:6px;">The
       Timeline in the report shows that the four locked tests do not overlap.</span>
 - id: speedboard
   layout: content
   title: Speedboard and Timeline
   blocks:
   - type: text
-    text: The mocked tests need 10 seconds. The integration tests need more than 4 minutes. The report shows you where the time goes.
+    text: The mocked tests need 10 seconds. The full-stack tests need more than 4 minutes. The report shows you where the time goes.
   - type: code
     language: bash
     code: 'pnpm run test:report
@@ -395,7 +416,7 @@ slides:
     variant: info
     title: Demo
     text: <span style="font-family:ui-monospace,'SF Mono',Consolas,'Courier New',monospace;font-size:15px;white-space:pre;display:block;color:var(--text-primary);">pnpm run test:report</span><span style="display:block;margin-top:6px;">After
-      the integration run — look at Speedboard, then at Timeline.</span>
+      the full-stack run — look at Speedboard, then at Timeline.</span>
 - id: isolated-retries
   layout: content
   title: Isolated retries — new in 1.62
@@ -504,7 +525,7 @@ slides:
         language: typescript
         type: code
       - text: axe-core finds 25% to 57% of the defects*. The European Accessibility Act applies since June 2025. <span style="display:block;margin-top:8px;"><strong style="color:var(--text-accent);">Recommendation:</strong>
-          test the rest by hand, with the keyboard and a screen reader.</span>
+          test with the keyboard and a screen reader.</span>
         title: Expectation management
         type: callout
         variant: warning
@@ -675,7 +696,7 @@ slides:
   title: A real browser for an agent — two ways
 - id: mcp-demo
   layout: content
-  title: 'Demo: an agent tests the app over MCP'
+  title: An agent tests the app over MCP
   blocks:
   - type: text
     text: The MCP server gives the agent the accessibility tree, not pixels. It is part of Playwright since 1.62.
@@ -701,6 +722,8 @@ slides:
       color: trust
       title: Result
       text: A spec with role based locators. You review it.
+  - type: text
+    text: <strong style="color:var(--text-accent);">New in 1.64:</strong> Playwright can also test WebMCP tools — the tools that your page gives to agents.
 - id: cli-run-code
   layout: content
   title: 'playwright-cli: the agent runs code'
@@ -801,7 +824,7 @@ slides:
       text: An unreliable E2E test is worse than no E2E test.
     - title: An E2E test with a real backend is not a frontend job.
       text: Run it after each backend build too, or nightly.
-    - title: Make accessibility a gate on day one.
+    - title: Make accessibility a gate.
       text: axe-core is a few lines in the test. The European Accessibility Act applies since June 2025.
     - title: 'AI: let agents drive the browser with the MCP server and playwright-cli.'
       text: Use them to explore and to automate. A human reviews each test that they write.

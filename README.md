@@ -38,7 +38,7 @@ npx playwright install chromium
 
 pnpm run dev                 # the app on http://localhost:3000
 pnpm run test:mocked         # 19 tests, about 10 s, no containers
-pnpm run test:integration    # 4 tests against the real backend, about 4 min
+pnpm run test:full           # 4 tests against the full stack, about 20 s (the first run builds the image)
 pnpm run test:ui             # UI mode
 pnpm run test:report         # the HTML report with Speedboard and Timeline
 ```
@@ -56,7 +56,7 @@ playwright-cli run-code --filename=agent-snippets/cooldown.js
 
 ### Backend
 
-The integration tests start the backend and PostgreSQL with Docker Compose. To run the
+The full-stack tests start the backend and PostgreSQL with Docker Compose. To run the
 backend alone:
 
 ```sh
