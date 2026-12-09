@@ -8,8 +8,16 @@ var database = postgres.AddDatabase("deployordie");
 
 // The backend keeps port 5000. The frontend calls http://localhost:5000 from the
 // browser, and the slides and the tests use the same port.
-var backend = builder.AddProject<Projects.DeployOrDie_Api>("backend")
-    .WithHttpEndpoint(port: 5000, targetPort: 5000, isProxied: false)
+// Aspire 17: AddDotnetProject replaces the obsolete AddProject<T>. It uses the "http"
+// launch profile of the backend, which gives the "http" endpoint. This code sets that
+// endpoint to port 5000 and removes the proxy.
+var backend = builder.AddDotnetProject("backend", "../deploy-or-die-backend/DeployOrDie.Api/DeployOrDie.Api.csproj")
+    .WithEndpoint("http", endpoint =>
+    {
+        endpoint.Port = 5000;
+        endpoint.TargetPort = 5000;
+        endpoint.IsProxied = false;
+    })
     .WithEnvironment("ConnectionStrings__DefaultConnection", database)
     .WaitFor(database);
 

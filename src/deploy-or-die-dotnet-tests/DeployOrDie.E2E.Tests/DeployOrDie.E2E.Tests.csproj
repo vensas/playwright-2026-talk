@@ -10,9 +10,9 @@
 
   <ItemGroup>
     <!-- The .NET bindings follow the Node release. They are one version behind. -->
-    <PackageReference Include="Deque.AxeCore.Playwright" Version="4.13.0" />
+    <PackageReference Include="Deque.AxeCore.Playwright" Version="4.14.0" />
     <PackageReference Include="Microsoft.Playwright.Xunit.v3" Version="1.62.0" />
-    <PackageReference Include="xunit.v3" Version="4.0.1" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
 
 </Project>

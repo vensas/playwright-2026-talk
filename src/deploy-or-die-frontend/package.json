@@ -20,24 +20,24 @@
     "test:trace": "playwright show-trace"
   },
   "dependencies": {
-    "primeicons": "^8.0.1",
-    "primereact": "~10.9.7",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "primeicons": "^8.1.0",
+    "primereact": "~10.9.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.13.0",
-    "@playwright/test": "^1.63.0",
-    "@rspack/cli": "^2.2.6",
-    "@rspack/core": "^2.2.6",
-    "@rspack/dev-server": "^2.2.1",
-    "@testcontainers/postgresql": "^12.1.0",
-    "@types/node": "^26.6.2",
-    "@types/react": "^19.3.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "~1.63.0",
+    "@rspack/cli": "^2.3.6",
+    "@rspack/core": "^2.3.6",
+    "@rspack/dev-server": "^2.2.3",
+    "@testcontainers/postgresql": "^12.2.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "css-loader": "^7.1.5",
     "style-loader": "^4.0.0",
-    "testcontainers": "^12.1.0",
+    "testcontainers": "^12.2.2",
     "typescript": "^7.0.2"
   },
   "packageManager": "pnpm@9.15.4+sha512.b2dc20e2fc72b3e18848459b37359a32064663e5627a51e4c74b2c29dd8e8e0491483c3abb40789cfd578bf362fb6ba8261b05f0387d76792ed6e23ea3b1b6a0"

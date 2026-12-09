@@ -232,16 +232,24 @@ command (`dotnet run`, or `aspire run`). It is for a manual demo. No test needs 
   gives the port in `PORT`.
 - The backend gets `ConnectionStrings__DefaultConnection` from the Aspire database
   resource. `db.Database.Migrate()` then makes the database and the schema at startup.
+- **Aspire 17.** `Aspire.AppHost.Sdk` is obsolete (`ASPIRE012`). The AppHost project uses
+  `Microsoft.NET.Sdk` with the packages `Aspire.Hosting.AppHost` and `Aspire.Hosting.Dotnet`.
+  The backend uses `AddDotnetProject` with the path to its `.csproj`, not the obsolete
+  `AddProject<Projects.…>`. Thus the AppHost has no `ProjectReference` to the backend. The
+  backend keeps its `http` launch profile, and `WithEndpoint("http", …)` sets port 5000 and
+  `IsProxied = false` on it. The dashboard and DCP come from the `aspire` CLI bundle, thus
+  `dotnet run` needs the Aspire CLI 17 installed.
 
 ### Versions
 
 | Component | Version | Note |
 |---|---|---|
-| `@playwright/test` | 1.63.0 | Test locks, `locator.visible()`, aria/screen trace snapshots |
-| `@axe-core/playwright` | 4.13.0 | WCAG 2.2 AA scan |
+| `@playwright/test` | 1.63.0 | Test locks, `locator.visible()`, aria/screen trace snapshots. Pinned with `~1.63.0`: the slides say 1.63 |
+| `@axe-core/playwright` | 4.14.1 | WCAG 2.2 AA scan |
 | `Microsoft.Playwright.Xunit.v3` | 1.62.0 | The .NET bindings follow Node, one version behind |
-| `Deque.AxeCore.Playwright` | 4.13.0 | axe-core for the C# accessibility test |
-| `primereact` | 10.9.7 | Pinned below 11 — v11 is a ground-up rewrite (headless components, new theme provider, drops the classic CSS theme files). Do not bump past the 10.x line without a full re-theme |
+| `Deque.AxeCore.Playwright` | 4.14.0 | axe-core for the C# accessibility test |
+| Aspire (`Aspire.Hosting.*`) | 17.0.1 | The AppHost only |
+| `primereact` | 10.9.9 | Pinned below 11 — v11 is a ground-up rewrite (headless components, new theme provider, drops the classic CSS theme files). Do not bump past the 10.x line without a full re-theme |
 | Backend | net10.0 | The API |
 | C# tests | net10.0 | Microsoft Testing Platform |
 
