@@ -1,15 +1,26 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// UI mode does not run setup projects by itself (see the Playwright docs on UI
+// mode). Thus in UI mode a global setup starts the containers, and the "full"
+// project has no dependency. The worker processes do not get the `--ui`
+// argument, so the main process gives the mode to them in an environment variable.
+if (process.argv.some((arg) => arg === '--ui' || arg.startsWith('--ui-'))) {
+  process.env.PW_UI_MODE = '1';
+}
+const uiMode = process.env.PW_UI_MODE === '1';
+
 /**
  * Playwright configuration for the "Deploy or Die" demo.
  * See https://playwright.dev/docs/test-configuration.
  *
  * The projects divide the tests into two groups:
  *   - "mocked"      — tests that replace the API with `page.route`. These are fast.
- *   - "integration" — tests that use the real backend and a real database.
+ *   - "full"        — tests that use the full stack: the real backend and a real database.
  *
- * Set SKIP_CONTAINERS=1 to prevent the container start. Use this when you run
- * only the mocked tests, because the containers need about 30 seconds.
+ * Only "full" depends on the "containers" setup project. Thus
+ * `--project=mocked` starts no containers, and `--project=full` starts
+ * them first and stops them at the end. In UI mode a global setup starts
+ * the containers instead, see above.
  */
 export default defineConfig({
   testDir: './tests',
@@ -37,33 +48,49 @@ export default defineConfig({
     video: 'retain-on-failure',
   },
 
-  globalSetup: require.resolve('./playwright/global.setup'),
-  globalTeardown: require.resolve('./playwright/global.teardown'),
+  globalSetup: uiMode ? require.resolve('./playwright/ui-mode.global-setup') : undefined,
 
+  // UI mode selects the first project by default. Thus "mocked" is first.
   projects: [
     {
       name: 'mocked',
-      testIgnore: /integration\.spec\.ts/,
+      testIgnore: /full-stack\.spec\.ts/,
       use: { ...devices['Desktop Chrome'] },
     },
     {
-      name: 'integration',
-      testMatch: /integration\.spec\.ts/,
+      name: 'full',
+      testMatch: /full-stack\.spec\.ts/,
+      dependencies: uiMode ? [] : ['containers'],
       use: { ...devices['Desktop Chrome'] },
     },
+    ...(uiMode
+      ? []
+      : [
+          {
+            name: 'containers',
+            testDir: './playwright',
+            testMatch: /containers\.setup\.ts/,
+            teardown: 'containers-teardown',
+          },
+          {
+            name: 'containers-teardown',
+            testDir: './playwright',
+            testMatch: /containers\.teardown\.ts/,
+          },
+        ]),
     {
       name: 'firefox',
-      testIgnore: /integration\.spec\.ts/,
+      testIgnore: /full-stack\.spec\.ts/,
       use: { ...devices['Desktop Firefox'] },
     },
     {
       name: 'webkit',
-      testIgnore: /integration\.spec\.ts/,
+      testIgnore: /full-stack\.spec\.ts/,
       use: { ...devices['Desktop Safari'] },
     },
     {
       name: 'mobile',
-      testIgnore: /integration\.spec\.ts/,
+      testIgnore: /full-stack\.spec\.ts/,
       use: { ...devices['Pixel 8'] },
     },
   ],
