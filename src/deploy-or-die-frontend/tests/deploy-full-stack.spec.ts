@@ -1,19 +1,20 @@
 import { test, expect } from '@playwright/test';
+import { backendUrl } from '../playwright/testcontainers';
 
 /**
- * Integration tests against the real ASP.NET Core backend and a real
- * PostgreSQL database. Docker Compose starts both, see `playwright/testcontainers.ts`.
+ * Full-stack tests against the real ASP.NET Core backend and a real
+ * PostgreSQL database. The "containers" setup project starts both, see `playwright/testcontainers.ts`.
  *
  * All tests here write to the same database. `lock` (new in 1.63) makes sure
  * that two tests which hold the same lock name never run at the same time,
  * across files and across workers. The other tests keep their parallel speed.
  */
-test.describe('Deploy or Die - Integration Tests with Real Backend', { lock: 'deploy-db' }, () => {
+test.describe('Deploy or Die - Full stack', { lock: 'deploy-db' }, () => {
   test.beforeEach(async ({ page }) => {
     // Point the frontend at the backend that Compose started.
     await page.addInitScript((url) => {
       (window as any).BACKEND_URL = url;
-    }, process.env.API_URL);
+    }, backendUrl());
   });
 
   test('should deploy successfully against real backend', async ({ page }) => {
@@ -44,7 +45,7 @@ test.describe('Deploy or Die - Integration Tests with Real Backend', { lock: 'de
   test('the API rejects a request without a deployer name', async ({ request }) => {
     // Playwright speaks HTTP directly. No browser is necessary to test the API
     // contract of the ASP.NET Core minimal API.
-    const response = await request.post(`${process.env.API_URL}/api/deploy`, {
+    const response = await request.post(`${backendUrl()}/api/deploy`, {
       data: { deployerName: '' },
     });
 
@@ -55,7 +56,7 @@ test.describe('Deploy or Die - Integration Tests with Real Backend', { lock: 'de
   });
 
   test('the API stores the target environment', async ({ request }) => {
-    const response = await request.post(`${process.env.API_URL}/api/deploy`, {
+    const response = await request.post(`${backendUrl()}/api/deploy`, {
       data: { deployerName: 'API Tester', environment: 'staging' },
     });
 

@@ -61,7 +61,7 @@ function App() {
     setResult(null);
 
     try {
-      // Support configurable backend URL for integration tests
+      // Support configurable backend URL for the full-stack tests
       const backendUrl = (window as any).BACKEND_URL || 'http://localhost:5000';
       const response = await fetch(`${backendUrl}/api/deploy`, {
         method: 'POST',
