@@ -76,6 +76,10 @@ slides:
     - - type: image
         src: img/app-cooldown.png
         alt: 'Deploy or Die after a successful deployment. The button shows: Next deploy in 27s.'
+  - &id001
+    type: text
+    text: <div style="position:absolute;top:28px;right:40px;padding:4px 10px;border:1.5px solid var(--color-accent);border-radius:999px;color:var(--color-accent);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1;">▶
+      Demo</div>
   id: demo-app
   layout: content
   title: 'The demo app: Deploy or Die'
@@ -95,6 +99,7 @@ slides:
     - - type: image
         src: img/ui-mode.png
         alt: Playwright UI mode after a run of the cooldown tests. One step is selected, with its DOM snapshot and source line.
+  - *id001
   id: ui-mode
   layout: content
   title: UI mode
@@ -143,6 +148,7 @@ slides:
     - - type: image
         src: img/trace-viewer.png
         alt: Playwright trace viewer. The action list, the timeline and the DOM snapshot of the step that finds the BOOM message.
+  - *id001
   id: traces
   layout: content
   title: Traces
@@ -207,6 +213,7 @@ slides:
     - - type: image
         src: img/app-boom.png
         alt: 'The app shows the mocked answer: BOOM! The database just went on vacation.'
+  - *id001
   id: mock
   layout: content
   title: Mock the API
@@ -271,6 +278,7 @@ slides:
     title: Recommendation
     type: callout
     variant: info
+  - *id001
   id: compose-setup
   layout: content
 - blocks:
@@ -307,6 +315,7 @@ slides:
       \ 'Alice'), deploy(bobPage, 'Bob')]);\n\n  await expect(alicePage.getByText(/Deployed by: Alice/i)).toBeVisible();\n  await expect(bobPage.getByText(/Deployed by: Bob/i)).toBeVisible();\n});\n"
   - type: text
     text: A page is a tab. A context is a user. Each context has its own cookies and storage. For a tab that a click opens, use <code style="font-family:ui-monospace,'SF Mono',Consolas,'Courier New',monospace;font-size:0.95em;color:var(--text-primary);">context.waitForEvent('page')</code>.
+  - *id001
 - blocks:
   - type: columns
     widths:
@@ -330,6 +339,7 @@ slides:
       57%</a> · <a href="http://adrianroselli.com/2023/01/comparing-manual-and-free-automated-wcag-reviews.html" style="color:var(--text-trust);">UK Government Digital Service tool audit, 30–40%</a> · <a
       href="https://karlgroves.com/web-accessibility-testing-what-can-be-tested-and-how/" style="color:var(--text-trust);">Karl Groves, 25–33%</a></span>
     type: text
+  - *id001
   id: axe
   layout: content
   title: Accessibility as a gate
@@ -413,6 +423,7 @@ slides:
       text: A spec with role based locators. You review it.
   - type: text
     text: <strong style="color:var(--text-accent);">New in 1.64:</strong> Playwright can also test WebMCP tools — the tools that your page gives to agents.
+  - *id001
 - id: cli-run-code
   layout: content
   title: 'playwright-cli: the agent runs code'
@@ -440,6 +451,7 @@ slides:
           text: Commands only, no tool schema in the context
         - label: Attach
           text: The agent uses your open Chrome, with your login
+  - *id001
 - id: lessons
   layout: content
   title: TL;DR

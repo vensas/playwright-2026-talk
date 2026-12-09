@@ -50,7 +50,7 @@ port 3000.
 
 ```sh
 npm install -g @playwright/cli@latest
-playwright-cli open http://localhost:3000
+playwright-cli open --headed http://localhost:3000
 playwright-cli run-code --filename=agent-snippets/cooldown.js
 ```
 
