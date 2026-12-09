@@ -21,9 +21,9 @@ An update of the Webworker Meetup Saar 11/2025 talk (`../webworker-meetup-saar-1
 
 | Deck | File | Slides | Purpose |
 |---|---|---|---|
-| Talk deck (current) | `playwright-beyond-the-happy-path-it-tage-2026-12-09` | 20 | IT-Tage, 2026-12-09. The PDF starts with the conference title page. 45 minutes, including an MCP demo slot. No Demo callouts. |
+| Talk deck (current) | `playwright-beyond-the-happy-path-it-tage-2026-12-09` | 21 | IT-Tage, 2026-12-09. The PDF starts with the conference title page, then the English cover with no label. 45 minutes, including an MCP demo slot. No Demo callouts. |
 | Talk deck (earlier) | `playwright-beyond-the-happy-path-dnug-ka-2026-09-24` | 21 | .NET User Group Karlsruhe, 2026-09-24. Frozen. |
-| Content pool | `playwright-content-pool` | 34 | Every slide. Not tied to an event. A new talk deck takes the slides that it needs from here. |
+| Content pool | `playwright-content-pool` | 35 | Every slide. Not tied to an event. A new talk deck takes the slides that it needs from here. |
 
 **Make a new slide in the pool first.** Then copy it into a talk deck. A talk deck holds no
 slide that the pool does not have. A talk deck can leave out the `Demo` callout of a pool
@@ -36,18 +36,18 @@ slides. This is correct: that deck is frozen.
 
 | Block | Slides | Subject |
 |---|---|---|
-| Frame | 1–3 | Cover, about me, the demo app |
-| A · Tools and traces | 4–8 | UI mode, test folder ★, traces, artifacts in CI ★, test pyramid ★ |
-| B · Mock or real | 9–12 | `page.route`, how to choose ★ (with the mock-or-real box), Compose ★, when to run ★ |
-| C · More pages | 13 | Two pages in one context, two users in two contexts |
-| D · Accessibility | 14 | axe-core as a gate |
-| E · .NET | 15 | The same test in C#, and what is Node only (`dotnet-brief`) |
-| F · AI and agents | 16–18 | The caveat ★, the MCP demo slot, playwright-cli `run-code` |
-| Close | 19–20 | TL;DR with four take-aways (the fourth is AI), questions |
+| Frame | 1–4 | Cover, about me, what an E2E test covers (`test-scope`), the demo app |
+| A · Tools and traces | 5–9 | UI mode, test folder ★, traces, artifacts in CI ★, test pyramid ★ |
+| B · Mock or real | 10–13 | `page.route`, how to choose ★ (with the mock-or-real box), Compose ★, when to run ★ |
+| C · More pages | 14 | Two pages in one context, two users in two contexts |
+| D · Accessibility | 15 | axe-core as a gate |
+| E · .NET | 16 | The same test in C#, and what is Node only (`dotnet-brief`) |
+| F · AI and agents | 17–19 | The caveat ★, the MCP demo slot, playwright-cli `run-code` |
+| Close | 20–21 | TL;DR with four take-aways (the fourth is AI), questions |
 
 ★ = a slide from a real project. **Personal experience is the reason for this talk.** All seven
 of these slides are in the talk deck. If the talk must become shorter, cut a feature slide,
-not one of these. The first candidate is UI mode (slide 4).
+not one of these. The first candidate is UI mode (slide 5).
 
 ### The slides that the IT-Tage deck does not have
 
@@ -79,14 +79,15 @@ All documents use the **vensas-doc-generator** (`../vensas-doc-generator`). They
 
 ```
 docs/
-  playwright-beyond-the-happy-path-it-tage-2026-12-09.yaml   the current talk deck — 20 slides, theme dark
+  playwright-beyond-the-happy-path-it-tage-2026-12-09.yaml   the current talk deck — 21 slides, theme dark
   playwright-beyond-the-happy-path-it-tage-2026-12-09.pdf    generated, do not edit
   playwright-beyond-the-happy-path-it-tage-2026-12-09.title.pptx  the conference title page (IT-Tage template, filled in)
   playwright-beyond-the-happy-path-it-tage-2026-12-09.title.pdf   the title page as PDF, 960 x 540 pt
   playwright-beyond-the-happy-path-dnug-ka-2026-09-24.yaml   the earlier talk deck — frozen, do not change
   playwright-beyond-the-happy-path-dnug-ka-2026-09-24.pdf    generated, frozen
-  playwright-content-pool.yaml                               the content pool — 34 slides, theme dark
+  playwright-content-pool.yaml                               the content pool — 35 slides, theme dark
   playwright-content-pool.pdf                                generated, do not edit
+  demo-script.md                                             the demo commands of the IT-Tage deck, with the slide numbers. Nothing more
   img/                                                       the screenshots and the meme on the slides
   avatar.jpg                                                 the photo on the about-me slide
   repo-qr.png                                                the QR code on the last slide
@@ -116,8 +117,10 @@ conference. The official session title is German: "Zuverlässige End-to-End-Test
 Playwright: Von lokalem Debugging bis CI/CD". The deck itself stays English.
 
 When `docs/<deck>.title.pdf` exists, `generate-docs.sh` puts it in front of the generated
-deck with `pdfunite` (poppler). Thus the IT-Tage PDF has 21 pages: the title page, then the
-20 slides. The page number on a slide counts only the slides, so PDF page = slide + 1.
+deck with `pdfunite` (poppler). Thus the IT-Tage PDF has 22 pages: the title page, then the
+21 slides. The deck keeps its own English `cover` after the German title page, but without the
+event `label`: the title page already names the event. The speaker uses the change of title on
+stage — the talk grew after the submission. The page number on a slide counts only the slides, so PDF page = slide + 1.
 
 The title page is not made on each run. After a change to the `.title.pptx`, make the PDF
 again. **Export it with PowerPoint, not with LibreOffice.** The city graphic is an EMF image,
@@ -183,7 +186,14 @@ in the generator repository. The script gives this hint when it sees the error.
   failed axe test in the HTML report (`axe-error.png`, from `show-report --port`, with
   `ACCESSIBLE_MODE = false`). Make them again after a visual change to the app.
   Note: UI mode deletes `test-results/` when it starts — copy a trace away first.
-- The pyramid on the `pyramid` slide is HTML in a `text` block (CSS `clip-path`), not an image.
+- The pyramid on the `pyramid` slide is HTML in a `text` block, not an image. One container has
+  one triangle `clip-path`, and the three levels are bands in it with a gap between them. Thus the
+  sides stay straight. Do not clip each level by itself: the edges then do not line up.
+- The scope diagram on the `test-scope` slide is HTML in a `text` block (CSS grid): three generic
+  tiers (frontend, backend, database) and one bar for each type of test below them — unit,
+  integration (backend with database) and E2E (the full stack). It uses the colors of the pyramid.
+  It names no part of the demo app, because the app comes on the next slide.
+  It has no callout. This is the second exception to the callout rule (the speaker decided this).
 - The architecture diagram on the `demo-app` slide is HTML in a `text` block too: four tiers
   (tests, frontend, backend, database) with arrows. It replaces the stack table.
 - The meme on `mock-or-real-choice` uses `widths: [5.2, 4.8]`, thus its height matches the two
@@ -227,7 +237,7 @@ command (`dotnet run`, or `aspire run`). It is for a manual demo. No test needs 
 - **The ports stay fixed**: frontend 3000, backend 5000, both with `isProxied: false`. Do
   not let Aspire choose them. The frontend reads the backend URL in the browser from
   `window.BACKEND_URL` and falls back to `http://localhost:5000`, and the specs, the C#
-  tests and slide 3 all name these two ports.
+  tests and slide 4 all name these two ports.
 - `rspack.config.js` reads `process.env.PORT` and falls back to 3000, because the AppHost
   gives the port in `PORT`.
 - The backend gets `ConnectionStrings__DefaultConnection` from the Aspire database
@@ -267,16 +277,41 @@ command (`dotnet run`, or `aspire run`). It is for a manual demo. No test needs 
 
 `playwright.config.ts` divides the tests into projects:
 
-- `mocked` — every spec except `deploy-integration.spec.ts`. Needs no container. This includes
-  `multiple-pages.spec.ts` (slide 13): two tabs in one context, and two users in two contexts.
-- `integration` — only `deploy-integration.spec.ts`. Needs Docker Compose.
+- `mocked` — every spec except `deploy-full-stack.spec.ts`. Needs no container. This includes
+  `multiple-pages.spec.ts` (slide 14): two tabs in one context, and two users in two contexts.
+- `full` — only `deploy-full-stack.spec.ts`: the full stack, with the real backend and the real
+  database. Needs Docker Compose. It depends on the
+  `containers` setup project.
+- `containers` — a setup project (`playwright/containers.setup.ts`). It starts PostgreSQL and the
+  backend. Its teardown project `containers-teardown` stops them after the run.
 - `firefox`, `webkit`, `mobile` — the mocked specs on other engines.
 
 The `tests/` folder holds only the specs. The test infrastructure is in `playwright/`: the
-global setup and teardown, `testcontainers.ts` and `docker-compose.integration.yml`.
+setup and teardown projects, `testcontainers.ts` and `docker-compose.integration.yml`.
 
-`SKIP_CONTAINERS=1` stops the container start in `playwright/testcontainers.ts`. The `test:mocked`,
-`test:a11y`, `test:clock` and `test:retries` scripts set it, because the container start needs about 30 seconds.
+**The project names.** The `full` project was called `integration`. It is an E2E test of the full
+stack, not an integration test in the sense of slide 3 (backend with database). Thus the name is
+`full`, and the mocked project is `mocked`: both are E2E tests, only the backend differs.
+
+**The containers start only for the `full` project.** There is no global setup and no
+`SKIP_CONTAINERS` any more. Only `full` depends on the `containers` setup project, thus
+`--project=mocked` and UI mode start no container until a full-stack test runs.
+
+**UI mode is different.** UI mode does not run setup projects by itself, and it selects the first
+project by default. Thus `mocked` is the first project. In UI mode (`--ui` or `--ui-port`) the
+config removes the two `containers` projects, `full` has no dependency, and the global setup
+`playwright/ui-mode.global-setup.ts` starts the containers on the first test run. It stops them
+when UI mode closes. The config gives the mode to the workers in `PW_UI_MODE`, because only the
+main process gets the `--ui` argument.
+
+A Ctrl+C can stop the process before the containers are down. Thus `startContainers()` first
+removes the containers of an earlier run when it finds the state file.
+
+The setup project runs in a worker, and the full-stack tests run in other workers. A change to
+`process.env` does not get from one worker to another. Thus the setup writes the backend URL to
+`playwright/.containers.json` (git ignores it), and `backendUrl()` from `playwright/testcontainers.ts`
+reads it in the spec. The teardown reads the same file, stops the Compose project
+`deploy-or-die-full` and deletes the file.
 
 `test:retries` passes `--retries=2` on the command line. Do **not** use `CI=1` for this: the
 config sets `reuseExistingServer: !process.env.CI`, so with `CI=1` Playwright refuses to start
@@ -293,7 +328,7 @@ pnpm run test:mocked         # 19 tests, about 10 s, no containers (1 fails by d
 pnpm run test:a11y           # the accessibility demo
 pnpm run test:clock          # the Clock API demo
 pnpm run test:retries        # the isolated-retries demo (1 red on purpose)
-pnpm run test:integration    # 4 tests against the real backend, about 4 min
+pnpm run test:full           # 4 tests against the full stack, about 20 s (the first run builds the image)
 pnpm run test:ui             # UI mode
 pnpm run test:report         # the HTML report with Speedboard and Timeline
 
@@ -310,6 +345,19 @@ The C# tests need their own browser download:
 
 ```sh
 pwsh bin/Debug/net10.0/playwright.ps1 install chromium
+```
+
+### The stored trace
+
+`src/deploy-or-die-frontend/demo/demo-trace.zip` is the trace for the traces demo (slide 7). It is
+the trace of the first test in `deploy-failure.spec.ts` — the same test as `docs/img/trace-viewer.png`.
+It is in the repository because UI mode empties `test-results/`, and each run replaces it.
+To make it again:
+
+```sh
+cd src/deploy-or-die-frontend
+pnpm exec playwright test --project=mocked deploy-failure
+cp test-results/deploy-failure-*-ssage-when-deployment-fails-mocked/trace.zip demo/demo-trace.zip
 ```
 
 ### The playwright-cli snippet
