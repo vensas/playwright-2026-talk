@@ -115,11 +115,12 @@ Set the value to `true` and all 19 tests pass. This is the red to green step on 
 | Component                       | Version                             |
 |---------------------------------|-------------------------------------|
 | `@playwright/test`              | 1.63.0                              |
-| `@axe-core/playwright`          | 4.13.0                              |
+| `@axe-core/playwright`          | 4.14.1                              |
 | `Microsoft.Playwright.Xunit.v3` | 1.62.0                              |
-| `Deque.AxeCore.Playwright`      | 4.13.0                              |
+| `Deque.AxeCore.Playwright`      | 4.14.0                              |
 | Backend                         | .NET 10                             |
 | C# tests                        | .NET 10, Microsoft Testing Platform |
+| Aspire AppHost                  | Aspire 17.0.1 (needs the `aspire` CLI 17) |
 
 ## Note
 
