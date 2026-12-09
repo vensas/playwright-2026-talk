@@ -21,3 +21,4 @@ Thumbs.db
 /blob-report/
 /playwright/.cache/
 /playwright/.containers.json
+/.playwright-mcp/

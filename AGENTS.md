@@ -172,6 +172,11 @@ in the generator repository. The script gives this hint when it sees the error.
   after the callout, and it prints at the bottom of the slide.
 - **The IT-Tage deck has no `Demo` callouts.** The speaker knows the demos. The commands
   stay on the pool slides. The `Recommendation` callouts stay in the deck.
+- **The IT-Tage deck marks each demo slide** with a small "▶ Demo" badge in the top right corner
+  (an absolute positioned `text` block, the last block of the slide), so the speaker remembers to
+  switch to the terminal. The pool does not have the badge: there the `Demo` callout marks a demo.
+  This is the second difference between a deck slide and its pool slide. `docs/demo-script.md`
+  lists the same slides.
 - A `box` item prints its text as plain text, not HTML. A `--` in it becomes a dash.
 - Do not use `style: connector` on a `box`. It pushes the value to the right edge, and the
   value wraps. A plain `box` keeps the label and the text together.
@@ -360,6 +365,21 @@ pnpm exec playwright test --project=mocked deploy-failure
 cp test-results/deploy-failure-*-ssage-when-deployment-fails-mocked/trace.zip demo/demo-trace.zip
 ```
 
+### The MCP demo (slide 18)
+
+`src/deploy-or-die-frontend/.mcp.json` is the config that the slide shows: the MCP server that comes
+with Playwright (`npx playwright mcp`, 1.63.0, headed). The demo runs Claude Code with it:
+
+```sh
+cd src/deploy-or-die-frontend
+claude --mcp-config .mcp.json "Open http://localhost:3000 with the Playwright MCP tools. Test the error path of the deploy form. Write the test as tests/agent-error-path.spec.ts."
+```
+
+A test run on 2026-12-09 took almost 7 minutes. The agent wrote two tests: one passed, one failed on a
+`getByText(..., { exact: true })` that the agent found itself. Do not commit the spec that the agent
+writes: it changes the test count. The MCP server writes its output to `.playwright-mcp/` (git
+ignores it).
+
 ### The playwright-cli snippet
 
 `src/deploy-or-die-frontend/agent-snippets/cooldown.js` is the code on the `cli-run-code`
@@ -369,7 +389,7 @@ call. The app must run on port 3000:
 ```sh
 npm install -g @playwright/cli@latest
 cd src/deploy-or-die-frontend
-playwright-cli open http://localhost:3000
+playwright-cli open --headed http://localhost:3000
 playwright-cli run-code --filename=agent-snippets/cooldown.js
 # {"during":"Next deploy in 30s","after":"Deploy Now 🚀"}
 ```

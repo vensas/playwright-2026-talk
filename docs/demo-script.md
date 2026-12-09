@@ -1,4 +1,4 @@
-# Demo script — IT-Tage 2026
+# Demo script - IT-Tage 2026
 
 | Slide | Command |
 |---|---|
@@ -9,5 +9,5 @@
 | 12 | `pnpm run test:full` |
 | 14 | `pnpm run test:mocked multiple-pages` |
 | 15 | `pnpm run test:a11y`, set `ACCESSIBLE_MODE = true` in `src/a11yMode.ts`, `pnpm run test:a11y` |
-| 18 | MCP client prompt: "Test the error path of the deploy form." |
-| 19 | `playwright-cli open http://localhost:3000`<br>`playwright-cli run-code --filename=agent-snippets/cooldown.js` |
+| 18 | `claude "Open http://localhost:3000 with the Playwright MCP tools. Test the error path of the deploy form. Write the test as tests/agent-error-path.spec.ts." --mcp-config .mcp.json` |
+| 19 | `playwright-cli open --headed http://localhost:3000`<br>`playwright-cli run-code --filename=agent-snippets/cooldown.js` |
